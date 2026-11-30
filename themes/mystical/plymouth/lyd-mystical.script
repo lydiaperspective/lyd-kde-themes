@@ -7,8 +7,7 @@ logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
 logo_sprite.SetY(Window.GetHeight() / 2 - 190);
 logo_sprite.SetZ(10);
 
-# Preload all frames before animation begins. This avoids file lookup or
-# image-decoding failures from inside Plymouth's periodic refresh callback.
+# Preload all frames before animation begins.
 moon_0 = Image("moon-0.png");
 moon_1 = Image("moon-1.png");
 moon_2 = Image("moon-2.png");
@@ -22,7 +21,7 @@ moon_sprite.SetX(Window.GetWidth() / 2 - moon_0.GetWidth() / 2);
 moon_sprite.SetY(Window.GetHeight() / 2 + 15);
 moon_sprite.SetZ(20);
 
-status_image = Image.Text("LYD ARK LINUX", 0.91, 0.86, 0.96);
+status_image = Image.Text("LYD ATOMIC", 0.91, 0.86, 0.96);
 status_sprite = Sprite(status_image);
 status_sprite.SetX(Window.GetWidth() / 2 - status_image.GetWidth() / 2);
 status_sprite.SetY(Window.GetHeight() / 2 + 125);
@@ -79,7 +78,6 @@ fun normal_callback() {
 }
 Plymouth.SetDisplayNormalFunction(normal_callback);
 
-# Keep the animation responsive while boot progress updates arrive.
 fun progress_callback(duration, progress) {
   global.progress = progress;
 }
